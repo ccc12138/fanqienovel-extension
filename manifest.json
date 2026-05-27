@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Fanqie Novel Extension",
+  "description": "一个轻量级 Chrome 扩展，用于导出番茄小说网页内容。支持当前章节导出、全书 TXT 下载、自动章节遍历与本地文件生成。",
+  "version": "1.0.0",
+  "permissions": [
+    "downloads",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://fanqienovel.com/*",
+    "https://*.fqnovel.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://fanqienovel.com/*",
+        "https://*.fqnovel.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ]
+}
